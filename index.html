@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en" class="l-en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Guillaume Tenaud</title>
-<meta name="description" content="Guillaume Tenaud, auteur et scénariste installé à Prague : romans, bandes dessinées, littérature jeunesse, cinéma et télévision.">
+<meta name="description" content="Guillaume Tenaud, French screenwriter and author based in Prague: film, television, novels, graphic novels and children’s books.">
 <link rel="canonical" href="https://www.guillaumetenaud.com/">
 <meta property="og:title" content="Guillaume Tenaud">
-<meta property="og:description" content="Auteur et scénariste installé à Prague.">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:description" content="Screenwriter and author based in Prague.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:type" content="profile">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1 1%27/%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -184,6 +184,21 @@ footer .wrap{text-align:center}
 /* justification de tous les paragraphes */
 .intro-text p,.logline,.tagline,.format,.screen-group .format,.dev .format{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 @media (max-width:820px){.intro-text p{text-align:justify}.motto blockquote{text-align:justify;text-align-last:left}}
+
+/* harmonisation mobile */
+.format,.screen-group .format,.dev .format,.tagline{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+@media (max-width:820px){
+  .intro-photo{width:100%;max-width:none}
+}
+@media (max-width:680px){
+  .featured{gap:var(--row)}
+}
+@media (max-width:560px){
+  .dev li{grid-template-columns:5.5rem minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:1rem;row-gap:0}
+  .dev li>.img,.dev li>.plate{grid-row:1 / span 2;align-self:start}
+  .dev li>.logline.logline:not(.img):not(.plate){grid-column:1 / -1;grid-row:3;margin-top:1rem}
+  .dev li>.format.format:not(.img):not(.plate){align-self:start}
+}
 </style>
 </head>
 <body>
@@ -200,8 +215,8 @@ footer .wrap{text-align:center}
         <a href="#contact">Contact</a>
       </span>
       <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-set="en" aria-pressed="false">EN</button>
-        <button type="button" data-set="fr" aria-pressed="true">FR</button>
+        <button type="button" data-set="en" aria-pressed="true">EN</button>
+        <button type="button" data-set="fr" aria-pressed="false">FR</button>
       </div>
     </nav>
   </div>
@@ -429,7 +444,7 @@ footer .wrap{text-align:center}
   }
   var saved=null; try{saved=localStorage.getItem('gt-lang')}catch(e){}
   var q=new URLSearchParams(location.search).get('lang');
-  set(q==='fr'||q==='en'?q:(saved==='en'?'en':'fr'));
+  set(q==='fr'||q==='en'?q:(saved==='fr'?'fr':'en'));
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
 
   /* citation : ajuste la taille pour que les lignes remplissent la largeur du texte */
